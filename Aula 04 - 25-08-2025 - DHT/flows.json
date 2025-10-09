@@ -1,0 +1,165 @@
+[
+    {
+        "id": "1225f1ed75190117",
+        "type": "tab",
+        "label": "Flow 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a9334983a14651c0",
+        "type": "arduino out",
+        "z": "1225f1ed75190117",
+        "name": "LED Verde",
+        "pin": "9",
+        "state": "OUTPUT",
+        "arduino": "0911692743d7378f",
+        "x": 770,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "d87646dec6015e33",
+        "type": "inject",
+        "z": "1225f1ed75190117",
+        "name": "Ligar LED",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 520,
+        "y": 340,
+        "wires": [
+            [
+                "a9334983a14651c0",
+                "d11b0e0fc2817aaa"
+            ]
+        ]
+    },
+    {
+        "id": "61efee22f569bef9",
+        "type": "inject",
+        "z": "1225f1ed75190117",
+        "name": "Desligar LED",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "0",
+        "payloadType": "num",
+        "x": 510,
+        "y": 420,
+        "wires": [
+            [
+                "a9334983a14651c0",
+                "d11b0e0fc2817aaa"
+            ]
+        ]
+    },
+    {
+        "id": "d11b0e0fc2817aaa",
+        "type": "arduino out",
+        "z": "1225f1ed75190117",
+        "name": "LED Vermelho",
+        "pin": "11",
+        "state": "OUTPUT",
+        "arduino": "0911692743d7378f",
+        "x": 780,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "d4be67c03f5ccefa",
+        "type": "debug",
+        "z": "1225f1ed75190117",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "1fd53e11089b4a3d",
+        "type": "serial in",
+        "z": "1225f1ed75190117",
+        "name": "DHT11",
+        "serial": "866698aa83110d6a",
+        "x": 650,
+        "y": 140,
+        "wires": [
+            [
+                "40cd8255518c023e"
+            ]
+        ]
+    },
+    {
+        "id": "40cd8255518c023e",
+        "type": "function",
+        "z": "1225f1ed75190117",
+        "name": "Parse DHT",
+        "func": "\nvar data = msg.payload.trim();\n\nif (data.startsWith('TEMP:')) {\n    var temp = parseFloat(data.substring(5));\n    \n    // Armazenar temperatura\n    flow.set(\"temperatura_atual\", temp);\n    \n    // Enviar temperatura\n    msg.payload = temp;\n    msg.topic = \"temperatura\";\n    \n    return msg;\n}\n\n// Ignora outras mensagens\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 140,
+        "wires": [
+            [
+                "d4be67c03f5ccefa"
+            ]
+        ]
+    },
+    {
+        "id": "0911692743d7378f",
+        "type": "arduino-board",
+        "device": "COM6",
+        "name": "",
+        "samplingInt": "250",
+        "log2consol": false
+    },
+    {
+        "id": "866698aa83110d6a",
+        "type": "serial-port",
+        "name": "",
+        "serialport": "COM6",
+        "serialbaud": "9600",
+        "databits": "8",
+        "parity": "none",
+        "stopbits": "1",
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": "10000"
+    }
+]
